@@ -53,6 +53,7 @@
     
     <div class="filter-container">
       <FilterTags 
+        :key="filterTagsKey"
         :filter-groups="filterGroups"
         @filter-change="handleFilterChange"
       />
@@ -714,6 +715,11 @@ const filterGroups = computed(() => [
   }
 ]);
 
+const filterTagsKey = computed(() => {
+  const gradeKey = gradeOptions.value.map(option => option.value).join('|');
+  return `${selectedYear.value}|${gradeKey}`;
+});
+
 
 // 当前选中的筛选条件
 const selectedFilters = ref(['研一', '未确认']);
@@ -821,6 +827,9 @@ const handleSearch = (value) => {
 // 处理筛选变化
 const handleFilterChange = (filters) => {
   selectedFilters.value = filters;
+  if (!filters?.[0]) {
+    return;
+  }
   currentPage.value = 1;
   fetchData();
 };
@@ -852,12 +861,12 @@ const loadGradeOptionsByAcademicYear = async () => {
     gradeOptions.value = Array.from(new Set(rawData))
       .map(grade => ({ label: grade, value: grade }));
 
-    await nextTick();
-
     selectedFilters.value = [
       gradeOptions.value[0]?.value || '',
       selectedFilters.value[1] || filterGroups.value[1].defaultValue
     ];
+
+    await nextTick();
 
     return Boolean(selectedFilters.value[0]);
   } catch (error) {

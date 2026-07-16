@@ -9,7 +9,7 @@ let retryRequests = [];
 
 // 创建axios实例
 const service = axios.create({
-  baseURL: 'http://8.137.101.41:8088', // API 请求的基础路径
+  baseURL: '/api', // API 请求的基础路径
   timeout: 10000, // 请求超时时间
 });
 
@@ -28,7 +28,7 @@ const refreshToken = async () => {
     console.log('准备发送刷新token请求...');
 
     // 直接使用fetch API发送请求，避免任何axios相关问题
-    const response = await fetch('http://8.137.101.41:8088/user/refresh', {
+    const response = await fetch('/api/user/refresh', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'

@@ -5,7 +5,7 @@ import router from '../router';
 
 // 创建一个axios实例
 const apiClient = axios.create({
-  baseURL: 'http://8.137.101.41:8088',
+  baseURL: '/api',
   timeout: 10000
 });
 
@@ -93,7 +93,7 @@ export const useUserStore = defineStore('user', {
 
         const response = await axios({
           method: 'post',
-          url: 'http://8.137.101.41:8088/user/refresh',
+          url: '/api/user/refresh',
           data: { refreshToken: this.refreshToken },
           timeout: 10000
         });
@@ -210,7 +210,7 @@ export const useUserStore = defineStore('user', {
     // 登录操作
     async login(userNumber, password) {
       try {
-        const response = await axios.post('http://8.137.101.41:8088/user/login', {
+        const response = await axios.post('/api/user/login', {
           userNumber,
           password
         });
@@ -281,7 +281,7 @@ export const useUserStore = defineStore('user', {
       try {
         // console.log('开始注销登录...');
         // 调用后端登出接口
-        const response = await axios.post('http://8.137.101.41:8088/user/logout', {}, {
+        const response = await axios.post('/api/user/logout', {}, {
           headers: {
             Authorization: this.token
           }

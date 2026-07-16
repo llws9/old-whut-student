@@ -43,9 +43,10 @@
     
     <div class="filter-container">
       <FilterTags 
-      :filter-groups="filterGroups"
-      @filter-change="handleFilterChange"
-    />
+        :key="filterTagsKey"
+        :filter-groups="filterGroups"
+        @filter-change="handleFilterChange"
+      />
     </div>
 
     
@@ -547,6 +548,11 @@ const filterGroups = computed(() => [
   }
 ]);
 
+const filterTagsKey = computed(() => {
+  const gradeKey = gradeOptions.value.map(option => option.value).join('|');
+  return `${selectedYear.value}|${gradeKey}`;
+});
+
 
 const loadGradeOptionsByAcademicYear = async () => {
   try {
@@ -574,13 +580,13 @@ const loadGradeOptionsByAcademicYear = async () => {
       value: grade
     }));
 
-    await nextTick();
-
     selectedFilters.value = [
       gradeOptions.value[0]?.value || '',
       selectedFilters.value[1] || filterGroups.value[1].defaultValue,
       selectedFilters.value[2] || filterGroups.value[2].defaultValue
     ];
+
+    await nextTick();
 
     return Boolean(selectedFilters.value[0]);
   } catch (error) {
@@ -714,9 +720,11 @@ const handleSearch = (value) => {
 
 
 // 处理筛选变化
-// 保持原筛选变化处理逻辑不变
 const handleFilterChange = (filters) => {
   selectedFilters.value = filters;
+  if (!filters?.[0]) {
+    return;
+  }
   currentPage.value = 1;
   fetchData();
 };

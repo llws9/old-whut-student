@@ -138,7 +138,7 @@ const handleLogin = async () => {
     loading.value = true;
     
     try {
-      const response = await axios.post('http://8.137.101.41:8088/user/login', {
+      const response = await axios.post('/api/user/login', {
         userNumber: loginForm.userNumber,
         password: loginForm.password
       });

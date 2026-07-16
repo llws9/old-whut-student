@@ -1,11 +1,11 @@
 <template>
   <div class="filter-tags">
-    <div v-for="(group, groupIndex) in filterGroups" :key="groupIndex" class="filter-group">
+    <div v-for="(group, groupIndex) in filterGroups" :key="group.label" class="filter-group">
       <span class="filter-label">{{ group.label }}:</span>
       <div class="tags">
         <el-tag
-          v-for="(tag, index) in group.options"
-          :key="index"
+          v-for="tag in group.options"
+          :key="tag.value"
           :type="isSelected(groupIndex, tag.value) ? '' : 'info'"
           :effect="isSelected(groupIndex, tag.value) ? 'dark' : 'plain'"
           class="filter-tag"
@@ -43,7 +43,7 @@ onMounted(() => {
 });
 
 const initializeFilters = () => {
-  selectedFilters.value = props.filterGroups.map((group, index) => {
+  selectedFilters.value = props.filterGroups.map((group) => {
     // 如果有默认值，则使用默认值
     if (group.defaultValue) {
       return group.defaultValue;
